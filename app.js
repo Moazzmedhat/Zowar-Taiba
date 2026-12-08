@@ -61,8 +61,16 @@ document.addEventListener('DOMContentLoaded', () => {
         'صامطة','الحرث','أبو عريش','صبيا','بيش','فرسان','ضباء','أملج','الوجه',
         'حقل','شرما','البدع','مدين','مطار الملك عبدالعزيز الدولي','مطار الملك خالد الدولي',
         'مطار الأمير محمد بن عبدالعزيز','مطار الملك فهد الدولي','مطار الملك عبدالله بن عبدالعزيز',
-        'المسجد الحرام','المسجد النبوي الشريف','منى','عرفات','مزدلفة','الجعرانة'
+        'المسجد الحرام','المسجد النبوي الشريف','منى','عرفات','مزدلفة','الجعرانة',
+        'مزارات المدينة','محطة قطار المدينة','مزارات مكة','محطة قطار مكة'
     ];
+
+    function normalizeArabic(text) {
+        return text
+            .replace(/[أإآ]/g, 'ا')
+            .replace(/ة/g, 'ه')
+            .replace(/ى/g, 'ي');
+    }
 
     function initCityDropdown(searchInputId, hiddenInputId, listId) {
         const searchEl  = document.getElementById(searchInputId);
@@ -82,8 +90,9 @@ document.addEventListener('DOMContentLoaded', () => {
         function renderList(query) {
             if (isCustomMode) return; // In custom mode, keep dropdown closed
             const q = query.trim();
+            const normalizedQuery = normalizeArabic(q);
             const filtered = q
-                ? SAUDI_CITIES.filter(c => c.includes(q))
+                ? SAUDI_CITIES.filter(c => normalizeArabic(c).includes(normalizedQuery))
                 : SAUDI_CITIES;
 
             listEl.innerHTML = '';
